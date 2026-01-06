@@ -40,7 +40,13 @@
                                     @foreach($tickets as $ticket)
                                         <tr>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $ticket->id }}</td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $ticket->event->title }}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                                @if($ticket->event)
+                                                    {{ $ticket->event->title }}
+                                                @else
+                                                    <span class="text-gray-400">Event not found</span>
+                                                @endif
+                                            </td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm">
                                                 <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
                                                     {{ $ticket->ticket_type === 'vip' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800' }}">
@@ -50,7 +56,9 @@
                                             <td class="px-6 py-4 whitespace-nowrap text-sm">Rs. {{ number_format($ticket->price, 2) }}</td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm">{{ $ticket->created_at->format('Y-m-d') }}</td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                                <a href="{{ route('tickets.show', $ticket) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 mr-3">View</a>
+                                                @if($ticket->event)
+                                                    <a href="{{ route('tickets.show', $ticket) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 mr-3">View</a>
+                                                @endif
                                                 <form action="{{ route('tickets.destroy', $ticket) }}" method="POST" class="inline">
                                                     @csrf
                                                     @method('DELETE')

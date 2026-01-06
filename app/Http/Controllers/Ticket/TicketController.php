@@ -26,7 +26,7 @@ class TicketController extends Controller
     {
         $request->validate([
             'event_id' => 'required|exists:events,id',
-            'ticket_type' => 'required|string|config("ticket.types")',
+            'ticket_type' => 'required|string|in:vip,normal',
             'price' => 'required|numeric|min:0',
         ]);
 
