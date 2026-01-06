@@ -17,6 +17,8 @@ return new class extends Migration
             $table->date('date');
             $table->string('location');
             $table->text('description')->nullable();
+            $table->integer('vip_capacity')->default(10);
+            $table->integer('normal_capacity')->default(20);
             $table->timestamps();
         });
     }

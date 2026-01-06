@@ -14,7 +14,7 @@
 
                 <div class="flex items-center gap-2">
 
-                    <a href="{{ route('show', $event->id }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm">View</a>
+                    <a href="{{ route('show', $event->id) }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded text-sm">View</a>
                     <a href="{{ route('admin.events.edit', $event->id) }}" class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded text-sm">Edit</a>
 
                     <form action="{{ route('admin.events.destroy', $event->id) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this event?')">
